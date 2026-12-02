@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "project_id": "2484cb7d-2e45-4ba8-9799-73e78cc05bbc",
+  "name": "Bench Trainer",
+  "template_origin": "conventional",
+  "display_units": "metric",
+  "airfoils": [
+    {
+      "id": "naca2412",
+      "family": "naca4",
+      "digits": "2412"
+    },
+    {
+      "id": "naca0012",
+      "family": "naca4",
+      "digits": "0012"
+    }
+  ],
+  "materials": [
+    {
+      "id": "example-foam",
+      "name": "Example foam",
+      "density_kg_m3": 30.0,
+      "young_modulus_pa": null,
+      "shear_modulus_pa": null
+    }
+  ],
+  "components": [
+    {
+      "id": "fuselage",
+      "name": "Fuselage",
+      "parent_id": null,
+      "pose": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "material_id": "example-foam",
+      "construction": {
+        "kind": "solid"
+      },
+      "kind": "fuselage",
+      "section": "ellipse",
+      "stations": [
+        {
+          "x_m": 0.0,
+          "center_z_m": 0.0,
+          "width_m": 0.02,
+          "height_m": 0.025
+        },
+        {
+          "x_m": 0.17,
+          "center_z_m": 0.0,
+          "width_m": 0.085,
+          "height_m": 0.1
+        },
+        {
+          "x_m": 0.37,
+          "center_z_m": 0.0,
+          "width_m": 0.1,
+          "height_m": 0.115
+        },
+        {
+          "x_m": 0.91,
+          "center_z_m": 0.0,
+          "width_m": 0.03,
+          "height_m": 0.035
+        }
+      ]
+    },
+    {
+      "id": "main-wing",
+      "name": "Main Wing",
+      "parent_id": "fuselage",
+      "pose": {
+        "translation_m": [
+          0.24,
+          0.0,
+          0.045
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "material_id": "example-foam",
+      "construction": {
+        "kind": "solid"
+      },
+      "kind": "lifting_surface",
+      "role": "main_wing",
+      "layout": "mirrored",
+      "right": [
+        {
+          "outboard_m": 0.0,
+          "leading_edge_x_m": 0.0,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.22,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca2412"
+        },
+        {
+          "outboard_m": 0.6,
+          "leading_edge_x_m": 0.05,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.14,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca2412"
+        }
+      ],
+      "left": null
+    },
+    {
+      "id": "aileron",
+      "name": "Aileron",
+      "parent_id": "main-wing",
+      "pose": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "control",
+      "role": "aileron",
+      "side": "both",
+      "span_start": 0.45,
+      "span_end": 0.95,
+      "chord_fraction": 0.25,
+      "hinge_gap_m": 0.0,
+      "min_deflection_rad": -0.3490658503988659,
+      "max_deflection_rad": 0.3490658503988659,
+      "deflection_rad": 0.0
+    },
+    {
+      "id": "fin",
+      "name": "Fin",
+      "parent_id": "fuselage",
+      "pose": {
+        "translation_m": [
+          0.75,
+          0.0,
+          0.03
+        ],
+        "rotation_rad": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ]
+      },
+      "material_id": "example-foam",
+      "construction": {
+        "kind": "solid"
+      },
+      "kind": "lifting_surface",
+      "role": "vertical_tail",
+      "layout": "single",
+      "right": [
+        {
+          "outboard_m": 0.0,
+          "leading_edge_x_m": 0.0,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.16,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca0012"
+        },
+        {
+          "outboard_m": 0.16,
+          "leading_edge_x_m": 0.06,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.07,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca0012"
+        }
+      ],
+      "left": null
+    },
+    {
+      "id": "rudder",
+      "name": "Rudder",
+      "parent_id": "fin",
+      "pose": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "control",
+      "role": "rudder",
+      "side": "right",
+      "span_start": 0.1,
+      "span_end": 0.95,
+      "chord_fraction": 0.25,
+      "hinge_gap_m": 0.0,
+      "min_deflection_rad": -0.3490658503988659,
+      "max_deflection_rad": 0.3490658503988659,
+      "deflection_rad": 0.0
+    },
+    {
+      "id": "tailplane",
+      "name": "Tailplane",
+      "parent_id": "fuselage",
+      "pose": {
+        "translation_m": [
+          0.75,
+          0.0,
+          0.02
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "material_id": "example-foam",
+      "construction": {
+        "kind": "solid"
+      },
+      "kind": "lifting_surface",
+      "role": "horizontal_tail",
+      "layout": "mirrored",
+      "right": [
+        {
+          "outboard_m": 0.0,
+          "leading_edge_x_m": 0.0,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.135,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca0012"
+        },
+        {
+          "outboard_m": 0.21,
+          "leading_edge_x_m": 0.03,
+          "leading_edge_z_m": 0.0,
+          "chord_m": 0.085,
+          "twist_rad": 0.0,
+          "airfoil_id": "naca0012"
+        }
+      ],
+      "left": null
+    },
+    {
+      "id": "elevator",
+      "name": "Elevator",
+      "parent_id": "tailplane",
+      "pose": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "control",
+      "role": "elevator",
+      "side": "both",
+      "span_start": 0.1,
+      "span_end": 0.95,
+      "chord_fraction": 0.25,
+      "hinge_gap_m": 0.0,
+      "min_deflection_rad": -0.3490658503988659,
+      "max_deflection_rad": 0.3490658503988659,
+      "deflection_rad": 0.0
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "parent_id": "fuselage",
+      "pose": {
+        "translation_m": [
+          0.29,
+          0.0,
+          0.02
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "equipment",
+      "role": "battery",
+      "mass_kg": 0.12,
+      "dimensions_m": [
+        0.075,
+        0.035,
+        0.025
+      ],
+      "capacity_c": 5400.0,
+      "voltage_v": 11.1
+    },
+    {
+      "id": "motor-1",
+      "name": "Motor 1",
+      "parent_id": "fuselage",
+      "pose": {
+        "translation_m": [
+          0.02,
+          0.0,
+          0.045
+        ],
+        "rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "motor",
+      "arrangement": "tractor",
+      "mass_kg": 0.045,
+      "dimensions_m": [
+        0.035,
+        0.03,
+        0.03
+      ],
+      "static_thrust_n": null,
+      "shaft_power_w": null,
+      "propeller_diameter_m": null,
+      "propeller_pitch_m": null,
+      "propeller_efficiency": null
+    }
+  ],
+  "flight_condition": {
+    "airspeed_m_s": 12.0,
+    "angle_of_attack_rad": 0.0,
+    "sideslip_rad": 0.0,
+    "altitude_m": 0.0,
+    "density_kg_m3": 1.225,
+    "temperature_k": 288.15,
+    "dynamic_viscosity_pa_s": 0.000017894,
+    "gravity_m_s2": 9.80665
+  }
+}

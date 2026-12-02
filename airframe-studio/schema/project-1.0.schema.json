@@ -1,0 +1,992 @@
+{
+  "$defs": {
+    "Airfoil": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "family": {
+          "const": "naca4",
+          "title": "Family",
+          "type": "string"
+        },
+        "digits": {
+          "maxLength": 4,
+          "minLength": 4,
+          "pattern": "^[0-9]{4}$",
+          "title": "Digits",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "family",
+        "digits"
+      ],
+      "title": "Airfoil",
+      "type": "object"
+    },
+    "BodyStation": {
+      "additionalProperties": false,
+      "properties": {
+        "x_m": {
+          "minimum": 0,
+          "title": "X M",
+          "type": "number"
+        },
+        "center_z_m": {
+          "default": 0,
+          "title": "Center Z M",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0,
+          "title": "Height M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "width_m",
+        "height_m"
+      ],
+      "title": "BodyStation",
+      "type": "object"
+    },
+    "ControlSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "kind": {
+          "const": "control",
+          "title": "Kind",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "elevator",
+            "rudder",
+            "aileron",
+            "flap",
+            "elevon",
+            "ruddervator",
+            "spoiler"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "right",
+            "left",
+            "both"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "span_start": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Span Start",
+          "type": "number"
+        },
+        "span_end": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Span End",
+          "type": "number"
+        },
+        "chord_fraction": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Chord Fraction",
+          "type": "number"
+        },
+        "hinge_gap_m": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Hinge Gap M",
+          "type": "number"
+        },
+        "min_deflection_rad": {
+          "maximum": 3.141592653589793,
+          "minimum": -3.141592653589793,
+          "title": "Min Deflection Rad",
+          "type": "number"
+        },
+        "max_deflection_rad": {
+          "maximum": 3.141592653589793,
+          "minimum": -3.141592653589793,
+          "title": "Max Deflection Rad",
+          "type": "number"
+        },
+        "deflection_rad": {
+          "default": 0,
+          "maximum": 3.141592653589793,
+          "minimum": -3.141592653589793,
+          "title": "Deflection Rad",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "parent_id",
+        "kind",
+        "role",
+        "side",
+        "span_start",
+        "span_end",
+        "chord_fraction",
+        "min_deflection_rad",
+        "max_deflection_rad"
+      ],
+      "title": "ControlSurface",
+      "type": "object"
+    },
+    "Equipment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "kind": {
+          "const": "equipment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "battery",
+            "esc",
+            "servo",
+            "receiver",
+            "flight_controller",
+            "ballast",
+            "payload",
+            "other"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "mass_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "dimensions_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Dimensions M",
+          "type": "array"
+        },
+        "capacity_c": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity C"
+        },
+        "voltage_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voltage V"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "role",
+        "mass_kg",
+        "dimensions_m"
+      ],
+      "title": "Equipment",
+      "type": "object"
+    },
+    "FlightCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "airspeed_m_s": {
+          "minimum": 0,
+          "title": "Airspeed M S",
+          "type": "number"
+        },
+        "angle_of_attack_rad": {
+          "default": 0,
+          "title": "Angle Of Attack Rad",
+          "type": "number"
+        },
+        "sideslip_rad": {
+          "default": 0,
+          "title": "Sideslip Rad",
+          "type": "number"
+        },
+        "altitude_m": {
+          "default": 0,
+          "title": "Altitude M",
+          "type": "number"
+        },
+        "density_kg_m3": {
+          "exclusiveMinimum": 0,
+          "title": "Density Kg M3",
+          "type": "number"
+        },
+        "temperature_k": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature K",
+          "type": "number"
+        },
+        "dynamic_viscosity_pa_s": {
+          "exclusiveMinimum": 0,
+          "title": "Dynamic Viscosity Pa S",
+          "type": "number"
+        },
+        "gravity_m_s2": {
+          "exclusiveMinimum": 0,
+          "title": "Gravity M S2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "airspeed_m_s",
+        "density_kg_m3",
+        "temperature_k",
+        "dynamic_viscosity_pa_s",
+        "gravity_m_s2"
+      ],
+      "title": "FlightCondition",
+      "type": "object"
+    },
+    "Fuselage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "material_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "construction": {
+          "discriminator": {
+            "mapping": {
+              "shell": "#/$defs/Shell",
+              "solid": "#/$defs/Solid"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Solid"
+            },
+            {
+              "$ref": "#/$defs/Shell"
+            }
+          ],
+          "title": "Construction"
+        },
+        "kind": {
+          "const": "fuselage",
+          "title": "Kind",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "ellipse",
+            "circle",
+            "rectangle"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "stations": {
+          "items": {
+            "$ref": "#/$defs/BodyStation"
+          },
+          "minItems": 2,
+          "title": "Stations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "material_id",
+        "kind",
+        "section",
+        "stations"
+      ],
+      "title": "Fuselage",
+      "type": "object"
+    },
+    "LiftingSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "material_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "construction": {
+          "discriminator": {
+            "mapping": {
+              "shell": "#/$defs/Shell",
+              "solid": "#/$defs/Solid"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Solid"
+            },
+            {
+              "$ref": "#/$defs/Shell"
+            }
+          ],
+          "title": "Construction"
+        },
+        "kind": {
+          "const": "lifting_surface",
+          "title": "Kind",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "main_wing",
+            "horizontal_tail",
+            "vertical_tail",
+            "v_tail",
+            "canard"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "mirrored",
+            "independent",
+            "single"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "right": {
+          "items": {
+            "$ref": "#/$defs/WingStation"
+          },
+          "minItems": 2,
+          "title": "Right",
+          "type": "array"
+        },
+        "left": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/WingStation"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "material_id",
+        "kind",
+        "role",
+        "layout",
+        "right"
+      ],
+      "title": "LiftingSurface",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "density_kg_m3": {
+          "exclusiveMinimum": 0,
+          "title": "Density Kg M3",
+          "type": "number"
+        },
+        "young_modulus_pa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Young Modulus Pa"
+        },
+        "shear_modulus_pa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shear Modulus Pa"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "density_kg_m3"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Motor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "kind": {
+          "const": "motor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "arrangement": {
+          "enum": [
+            "tractor",
+            "pusher"
+          ],
+          "title": "Arrangement",
+          "type": "string"
+        },
+        "mass_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "dimensions_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Dimensions M",
+          "type": "array"
+        },
+        "static_thrust_n": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Static Thrust N"
+        },
+        "shaft_power_w": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shaft Power W"
+        },
+        "propeller_diameter_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propeller Diameter M"
+        },
+        "propeller_pitch_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propeller Pitch M"
+        },
+        "propeller_efficiency": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Propeller Efficiency"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "arrangement",
+        "mass_kg",
+        "dimensions_m"
+      ],
+      "title": "Motor",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "translation_m": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Translation M",
+          "type": "array"
+        },
+        "rotation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Rotation Rad",
+          "type": "array"
+        }
+      },
+      "title": "Pose",
+      "type": "object"
+    },
+    "Shell": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "shell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "wall_m": {
+          "exclusiveMinimum": 0,
+          "title": "Wall M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "wall_m"
+      ],
+      "title": "Shell",
+      "type": "object"
+    },
+    "Solid": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "solid",
+          "default": "solid",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "title": "Solid",
+      "type": "object"
+    },
+    "WingStation": {
+      "additionalProperties": false,
+      "properties": {
+        "outboard_m": {
+          "minimum": 0,
+          "title": "Outboard M",
+          "type": "number"
+        },
+        "leading_edge_x_m": {
+          "title": "Leading Edge X M",
+          "type": "number"
+        },
+        "leading_edge_z_m": {
+          "default": 0,
+          "title": "Leading Edge Z M",
+          "type": "number"
+        },
+        "chord_m": {
+          "exclusiveMinimum": 0,
+          "title": "Chord M",
+          "type": "number"
+        },
+        "twist_rad": {
+          "default": 0,
+          "title": "Twist Rad",
+          "type": "number"
+        },
+        "airfoil_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "title": "Airfoil Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "outboard_m",
+        "leading_edge_x_m",
+        "chord_m",
+        "airfoil_id"
+      ],
+      "title": "WingStation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "format": "uuid",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "template_origin": {
+      "anyOf": [
+        {
+          "enum": [
+            "conventional",
+            "delta",
+            "flying_wing",
+            "v_tail",
+            "t_tail"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Template Origin"
+    },
+    "display_units": {
+      "enum": [
+        "metric",
+        "imperial"
+      ],
+      "title": "Display Units",
+      "type": "string"
+    },
+    "airfoils": {
+      "items": {
+        "$ref": "#/$defs/Airfoil"
+      },
+      "title": "Airfoils",
+      "type": "array"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/Material"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "control": "#/$defs/ControlSurface",
+            "equipment": "#/$defs/Equipment",
+            "fuselage": "#/$defs/Fuselage",
+            "lifting_surface": "#/$defs/LiftingSurface",
+            "motor": "#/$defs/Motor"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/LiftingSurface"
+          },
+          {
+            "$ref": "#/$defs/Fuselage"
+          },
+          {
+            "$ref": "#/$defs/Equipment"
+          },
+          {
+            "$ref": "#/$defs/Motor"
+          },
+          {
+            "$ref": "#/$defs/ControlSurface"
+          }
+        ]
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "flight_condition": {
+      "$ref": "#/$defs/FlightCondition"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "name",
+    "template_origin",
+    "display_units",
+    "airfoils",
+    "materials",
+    "components",
+    "flight_condition"
+  ],
+  "title": "Project",
+  "type": "object"
+}
